@@ -9,7 +9,7 @@ const APP_FILES = [
   "./script.js",
   "./manifest.json",
   "./icon-192.png",
-  "./icons/icon-512.png"
+  "./icon-512.png"
 ];
 
 
