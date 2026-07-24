@@ -1,0 +1,30 @@
+{
+  "name": "หลานตาโน Lottery Stats",
+  "short_name": "Lottery Stats",
+  "description": "แอปบันทึก แก้ไข ค้นหา และแชร์สถิติสลากกินแบ่งรัฐบาล",
+  "lang": "th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f6f8",
+  "theme_color": "#8b0000",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

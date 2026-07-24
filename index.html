@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#8b0000"
+  >
+
+  <meta
+    name="description"
+    content="แอปบันทึก แก้ไข ค้นหา และแชร์สถิติสลากกินแบ่งรัฐบาล"
+  >
+
+  <title>หลานตาโน Lottery Stats</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="header-content">
+
+      <img
+        src="icons/icon-192.png"
+        alt="โลโก้หลานตาโน Lottery Stats"
+        class="app-logo"
+        onerror="this.style.display='none'"
+      >
+
+      <div>
+        <h1>หลานตาโน Lottery Stats</h1>
+        <p>ระบบบันทึก แก้ไข ค้นหา และแชร์สถิติสลากกินแบ่งรัฐบาล</p>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- ส่วนกรอกข้อมูล -->
+    <section class="card">
+
+      <h2>ข้อมูลผลรางวัล</h2>
+
+      <form id="lotteryForm">
+
+        <input
+          type="hidden"
+          id="editId"
+          value=""
+        >
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="drawDate">
+              วันที่ออกรางวัล
+            </label>
+
+            <input
+              type="date"
+              id="drawDate"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="drawDay">
+              วันในสัปดาห์
+            </label>
+
+            <select id="drawDay" required>
+              <option value="">เลือกวัน</option>
+              <option value="วันจันทร์">วันจันทร์</option>
+              <option value="วันอังคาร">วันอังคาร</option>
+              <option value="วันพุธ">วันพุธ</option>
+              <option value="วันพฤหัสบดี">วันพฤหัสบดี</option>
+              <option value="วันศุกร์">วันศุกร์</option>
+              <option value="วันเสาร์">วันเสาร์</option>
+              <option value="วันอาทิตย์">วันอาทิตย์</option>
+            </select>
+          </div>
+
+
+          <div class="form-group full-width">
+            <label for="firstPrize">
+              รางวัลที่ 1
+            </label>
+
+            <input
+              type="text"
+              id="firstPrize"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="กรอกเลข 6 หลัก"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="lastTwo">
+              เลขท้าย 2 ตัว
+            </label>
+
+            <input
+              type="text"
+              id="lastTwo"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="กรอกเลข 2 หลัก"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="frontThree1">
+              เลขหน้า 3 ตัว ชุดที่ 1
+            </label>
+
+            <input
+              type="text"
+              id="frontThree1"
+              inputmode="numeric"
+              maxlength="3"
+              placeholder="กรอกเลข 3 หลัก"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="frontThree2">
+              เลขหน้า 3 ตัว ชุดที่ 2
+            </label>
+
+            <input
+              type="text"
+              id="frontThree2"
+              inputmode="numeric"
+              maxlength="3"
+              placeholder="กรอกเลข 3 หลัก"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="lastThree1">
+              เลขท้าย 3 ตัว ชุดที่ 1
+            </label>
+
+            <input
+              type="text"
+              id="lastThree1"
+              inputmode="numeric"
+              maxlength="3"
+              placeholder="กรอกเลข 3 หลัก"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="lastThree2">
+              เลขท้าย 3 ตัว ชุดที่ 2
+            </label>
+
+            <input
+              type="text"
+              id="lastThree2"
+              inputmode="numeric"
+              maxlength="3"
+              placeholder="กรอกเลข 3 หลัก"
+              required
+            >
+          </div>
+
+
+          <div class="form-group full-width">
+            <label for="note">
+              หมายเหตุ
+            </label>
+
+            <textarea
+              id="note"
+              rows="4"
+              placeholder="กรอกหมายเหตุเพิ่มเติม"
+            ></textarea>
+          </div>
+
+        </div>
+
+
+        <div class="button-group">
+
+          <button
+            type="submit"
+            id="saveButton"
+            class="btn btn-primary"
+          >
+            บันทึกข้อมูล
+          </button>
+
+          <button
+            type="button"
+            id="clearButton"
+            class="btn btn-secondary"
+          >
+            ล้างช่องกรอก
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- ส่วนค้นหาข้อมูล -->
+    <section class="card">
+
+      <h2>ค้นหาสถิติ</h2>
+
+      <div class="search-area">
+
+        <div class="form-group">
+
+          <label for="searchInput">
+            ค้นหาจากวันที่ วันในสัปดาห์ หรือเลขรางวัล
+          </label>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ตัวอย่าง 16/07/2569, วันพฤหัสบดี หรือ 123"
+          >
+
+        </div>
+
+
+        <div class="button-group">
+
+          <button
+            type="button"
+            id="searchButton"
+            class="btn btn-search"
+          >
+            ค้นหา
+          </button>
+
+          <button
+            type="button"
+            id="showAllButton"
+            class="btn btn-secondary"
+          >
+            แสดงทั้งหมด
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ส่วนรายการข้อมูล -->
+    <section class="card">
+
+      <div class="section-title-row">
+
+        <h2>รายการที่บันทึก</h2>
+
+        <span id="recordCount" class="record-count">
+          0 รายการ
+        </span>
+
+      </div>
+
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>วันที่</th>
+              <th>วัน</th>
+              <th>รางวัลที่ 1</th>
+              <th>ท้าย 2 ตัว</th>
+              <th>หน้า 3 ตัว</th>
+              <th>ท้าย 3 ตัว</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+
+          <tbody id="lotteryTableBody">
+
+            <tr id="emptyRow">
+              <td colspan="7" class="empty-message">
+                ยังไม่มีข้อมูลที่บันทึก
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- ส่วนสำรองข้อมูล -->
+    <section class="card">
+
+      <h2>สำรองและนำเข้าข้อมูล</h2>
+
+      <p class="help-text">
+        ควรสำรองข้อมูลเป็นระยะ เพื่อป้องกันข้อมูลสูญหายเมื่อเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์
+      </p>
+
+      <div class="button-group">
+
+        <button
+          type="button"
+          id="exportButton"
+          class="btn btn-export"
+        >
+          ส่งออกข้อมูล
+        </button>
+
+        <button
+          type="button"
+          id="importButton"
+          class="btn btn-import"
+        >
+          นำเข้าข้อมูล
+        </button>
+
+        <input
+          type="file"
+          id="importFile"
+          accept=".json,application/json"
+          hidden
+        >
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="app-footer">
+    <p>
+      หลานตาโน Lottery Stats
+      <span id="currentYear"></span>
+    </p>
+  </footer>
+
+
+  <!-- กล่องแจ้งเตือน -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
